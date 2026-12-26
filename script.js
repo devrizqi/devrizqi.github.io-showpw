@@ -12,7 +12,7 @@ const CONFIG = {
 
   // Opsional: isi dengan path file lokal (misal "assets/scare.gif" dan "assets/scream.mp3")
   // Jika kosong (""), akan menggunakan visual SVG & audio sintetis Web Audio API.
-  customImageUrl: "assets/scare.png",
+  customImageUrl: "assets/scare.png?v=3",
   customAudioUrl: "",
 
   // Efek tambahan

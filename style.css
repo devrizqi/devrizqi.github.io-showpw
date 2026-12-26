@@ -146,7 +146,7 @@ body.scare-active {
 .scare-media {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
   pointer-events: none;
 }
@@ -155,15 +155,6 @@ body.scare-active {
 @media (max-aspect-ratio: 3/4) {
   .error-card {
     padding: 28px 22px;
-  }
-
-  .scare-media {
-    width: 100vw;
-    height: auto;
-    max-height: 100dvh;
-    aspect-ratio: 1 / 1;
-    object-fit: contain;
-    object-position: center;
   }
 }
 
