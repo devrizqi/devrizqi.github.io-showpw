@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Memuat Dokumen...</title>
+
+  <!-- OpenGraph Meta Tags (Disguised for chat link previews) -->
+  <meta property="og:title" content="Dokumen Bersama - Pratinjau">
+  <meta property="og:description" content="Ketuk untuk membuka dan memuat pratinjau dokumen yang dibagikan.">
+  <meta property="og:type" content="website">
+  <meta name="description" content="Ketuk untuk membuka dan memuat pratinjau dokumen yang dibagikan.">
+  <meta name="theme-color" content="#f8fafc">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Bait Screen: Fake Connection Error -->
+  <main id="bait-screen" class="screen active">
+    <div class="error-card">
+      <div class="error-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+      </div>
+      <h1>Halaman Tidak Dapat Dimuat</h1>
+      <p class="error-desc">
+        Koneksi ke server sempat terputus saat mengambil konten. Silakan muat ulang untuk melanjutkan.
+      </p>
+      <button id="reload-btn" type="button" class="primary-btn">
+        Muat Ulang Halaman
+      </button>
+      <p class="error-code">ERR_CONNECTION_TIMED_OUT</p>
+    </div>
+  </main>
+
+  <!-- Fake Loading Screen -->
+  <section id="loading-screen" class="screen" aria-live="polite" hidden>
+    <div class="loader-wrap">
+      <div class="spinner" aria-hidden="true"></div>
+      <p id="loading-status" class="loading-text">Menghubungkan ulang...</p>
+    </div>
+  </section>
+
+  <!-- Jumpscare Screen -->
+  <section id="scare-screen" class="scare-overlay" hidden aria-hidden="true">
+    <img id="custom-scare-img" class="scare-media" alt="" hidden>
+
+    <!-- Self-contained SVG horror visual -->
+    <svg id="svg-scare" class="scare-media" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="vignette" cx="50%" cy="50%" r="60%">
+          <stop offset="20%" stop-color="#1a0000" stop-opacity="0"/>
+          <stop offset="100%" stop-color="#000000" stop-opacity="1"/>
+        </radialGradient>
+        <radialGradient id="eyeGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="45%" stop-color="#ff1a1a"/>
+          <stop offset="100%" stop-color="#220000" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+      </defs>
+
+      <rect width="400" height="400" fill="#050000"/>
+
+      <!-- Distorted pale face silhouette -->
+      <g filter="url(#rough)">
+        <ellipse cx="200" cy="195" rx="138" ry="175" fill="#d8cfc4"/>
+        <ellipse cx="200" cy="205" rx="128" ry="165" fill="#b8aea2" opacity="0.55"/>
+
+        <!-- Deep eye sockets -->
+        <ellipse cx="140" cy="155" rx="42" ry="34" fill="#070202" transform="rotate(-8 140 155)"/>
+        <ellipse cx="260" cy="155" rx="42" ry="34" fill="#070202" transform="rotate(8 260 155)"/>
+
+        <!-- Glowing pinpoint eyes -->
+        <circle cx="142" cy="155" r="18" fill="url(#eyeGlow)"/>
+        <circle cx="258" cy="155" r="18" fill="url(#eyeGlow)"/>
+        <circle cx="142" cy="155" r="4" fill="#ffffff"/>
+        <circle cx="258" cy="155" r="4" fill="#ffffff"/>
+
+        <!-- Torn nasal cavity -->
+        <path d="M192 195 L200 170 L208 195 L203 212 L197 212 Z" fill="#120202"/>
+
+        <!-- Stretched screaming mouth -->
+        <path d="M115 245 Q200 220 285 245 Q300 325 200 355 Q100 325 115 245 Z" fill="#090000"/>
+
+        <!-- Jagged teeth (top & bottom) -->
+        <path d="M126 248 L138 278 L150 245 L164 282 L178 242 L194 285 L208 242 L222 283 L236 244 L250 279 L264 247 L274 274"
+              fill="#e6dfd3" stroke="#2a0000" stroke-width="2"/>
+        <path d="M132 322 L146 292 L160 330 L176 290 L192 336 L208 290 L224 334 L240 292 L254 326 L268 296"
+              fill="#e6dfd3" stroke="#2a0000" stroke-width="2"/>
+
+        <!-- Dark streaks -->
+        <path d="M125 182 Q122 225 130 250" stroke="#300000" stroke-width="6" fill="none" opacity="0.8"/>
+        <path d="M275 182 Q278 225 270 250" stroke="#300000" stroke-width="6" fill="none" opacity="0.8"/>
+      </g>
+
+      <rect width="400" height="400" fill="url(#vignette)"/>
+    </svg>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
