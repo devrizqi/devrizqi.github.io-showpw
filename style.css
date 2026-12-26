@@ -147,7 +147,7 @@ body.scare-active {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 62% 45%;
+  object-position: center;
   pointer-events: none;
 }
 
@@ -159,7 +159,7 @@ body.scare-active {
 
   .scare-media {
     object-fit: cover;
-    object-position: 63% 44%;
+    object-position: center;
   }
 }
 
