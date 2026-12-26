@@ -32,13 +32,15 @@ let audioCtx = null;
 let customAudio = null;
 let hasTriggered = false;
 
-// Preload optional local assets if configured
+// Load optional local image (fallback to SVG only if loading fails)
 if (CONFIG.customImageUrl) {
-  customScareImg.src = CONFIG.customImageUrl;
-  customScareImg.addEventListener("load", () => {
-    customScareImg.hidden = false;
-    svgScare.style.display = "none";
+  customScareImg.hidden = false;
+  svgScare.style.display = "none";
+  customScareImg.addEventListener("error", () => {
+    customScareImg.hidden = true;
+    svgScare.style.display = "";
   });
+  customScareImg.src = CONFIG.customImageUrl;
 }
 
 if (CONFIG.customAudioUrl) {
